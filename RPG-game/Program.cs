@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Xml.Linq;
 
 namespace RPG_Game
 {
@@ -120,6 +121,35 @@ namespace RPG_Game
         }
     }
 
+    public interface IEquippable
+    {
+        void Equip();
+        void Unequip();
+    }
+    public class Potion : Item, IEquippable
+    {
+        private int healAmount;
+
+        public Potion(string name, int value, int healAmount) : base(name, value)
+        {
+            this.healAmount = healAmount;
+        }
+        public void Equip()
+        {
+            Console.WriteLine(Name + " is equipped ");
+        }
+        public void Unequip()
+        {
+            Console.WriteLine(Name + " is unequipped ");
+        }
+        public override void Use(Hero hero)
+        {
+            if (hero == null) return;
+            hero.Heal(healAmount);
+        }
+
+    }
+
     internal class Program
     {
         private class TestCharacter : Character
@@ -166,6 +196,20 @@ namespace RPG_Game
             farah.ShowInfo();
 
             Console.ReadKey();
+
+            Console.WriteLine("\n--- Test 7 ---");
+            Warrior hero = new Warrior("Alaa", 100, 3, 0);
+            Potion potion = new Potion("Health Potion", 20, 30);
+
+            hero.TakeDamage(50);
+            hero.ShowInfo();
+
+            potion.DisplayInfo();
+            potion.Equip();
+            potion.Use(hero);
+            potion.Unequip();
+
+            hero.ShowInfo();
         }
     }
 }
